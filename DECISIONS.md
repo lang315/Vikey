@@ -5,6 +5,30 @@ Each entry records what was asked, what was decided, and its status. Newest firs
 
 Status values: **Shipped** (in a build Tony has), **Agreed** (decided, not built yet), **Rejected**.
 
+## 83. Mac: when another app leaves Secure Input on, Vikey says why it types nothing
+
+**Status:** Mac only, in review (2026-12-19).
+
+**Problem.** The user's report: "tại sao bây giờ không gõ bằng tiếng Việt được", typed as raw Telex ("baya gi[f khoong gox"). Vikey was running and its event tap was on. Another app held macOS Secure Input, so the tap got no keys. Vikey showed nothing, and the user had to find the cause with `ioreg`. The PID that `ioreg` reports (`kCGSSessionSecureInputPID`) was often wrong. With a test process holding Secure Input, it named Telegram. Another time it named a PID that no longer existed. Sometimes it was missing while `IsSecureEventInputEnabled()` was true.
+
+**Fix.** Vikey shows a macOS notification: "Vikey tạm không gõ được tiếng Việt". The body says that an app has Secure Input on, usually an open password field, and that macOS blocks Vikey until that field is closed. Rules:
+- Every 2 s, `SecureInputNotice` (`App/Model/SecureInputNotice.swift`) checks `IsSecureEventInputEnabled()`, only while the event tap runs.
+- It notifies when Secure Input has been on for 10 s and the focused element (Accessibility) is not a password field (`AXSecureTextField`). Typing a password is the normal case and gets no notification.
+- It notifies once each time Secure Input turns on, and nothing while the lock screen (`loginwindow`) is in front.
+- It does not name the app that holds Secure Input, because the PID macOS reports was wrong.
+- The first notification asks for permission (`UNUserNotificationCenter`).
+
+Rejected, measured with a test loop: a key probe types "vieetj " into its own text field, and a background process holds Secure Input.
+- Typing through Vikey's event tap during Secure Input: macOS by design gives event taps no keys. Result: "vieetj ".
+- Porting Vikey to InputMethodKit: Apple's Telex input method still typed "việt" 3/3 during Secure Input. A third-party input method running Vikey's engine (`iOS/Shared/VKDriver.mm`, ad-hoc signed) got 8/8 keys without Secure Input and none with it. Its controller was never created. macOS also ignores `TISEnableInputSource` for a third-party input method: it returns 0, but the source stays off.
+
+**Result.** App only: rules, goldens, metrics unchanged. Measured live: see the PR.
+
+**Not covered.**
+- Not naming the app that holds Secure Input.
+- An input method signed with a Developer ID and notarized: not tried, there was no signing identity.
+- A Terminal `sudo` prompt left open for 10 s notifies too. The focus there is not a password field, and the notice is true.
+
 ## 75. Mac, English mode: [ and ] inside a word are ơ / ư: "m[is" becomes "mới"
 
 **Status:** Bug fix, Mac only, in review (2026-11-27).
