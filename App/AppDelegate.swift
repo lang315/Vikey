@@ -18,6 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         _ = Updater.shared                     // starts Sparkle: daily update checks
         EmojiPicker.shared.install()
         CrashReporter.checkAtLaunch()          // after a crash: ask to send the report (never typed text)
+        SecureInputNotice.start()              // another app left Secure Input on: say why nothing is typed (D83)
         if UserDefaults.standard.bool(forKey: "showOnboarding") { OnboardingWindow.show() }   // -showOnboarding YES (screenshots)
         if UserDefaults.standard.bool(forKey: "showAbout") { AboutPanel.show() }             // -showAbout YES (screenshots)
         if UserDefaults.standard.bool(forKey: "showMain") { Windows.main.show() }           // -showMain YES (screenshots)
