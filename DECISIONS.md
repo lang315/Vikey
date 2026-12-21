@@ -5,6 +5,52 @@ Each entry records what was asked, what was decided, and its status. Newest firs
 
 Status values: **Shipped** (in a build Tony has), **Agreed** (decided, not built yet), **Rejected**.
 
+## 84. "did" gives "đi" again, and one more d gives "did", as in Telex
+
+**Status:** Taste, the user's choice, in review (2026-12-21). Replaces D74.
+
+**Problem.** The user's request: "khi gõ did sẽ thành đi trước, nếu gõ thêm 1 chữ d nữa mới là did trong telex". In Telex, a d typed later in a word puts the stroke on the first d, and one more d takes it off. D74 made a later d a plain letter in a word with no mark: "did" stayed "did", and "đi" needed "ddi".
+
+**Fix.** A d anywhere later in the word makes the first d a đ again, as before D74. The D74 guard in `handleMainKey` (D branch) is removed, so every platform gets the change. One more d undoes the đ: "didd" is "did". Cases tagged D84 in `rules.tsv`. The request is R23 and R24 in `reported.tsv`.
+- "did" is "đi", "Did" "Đi", "dongd" "đong", "dad" "đa", "dodo" "đô".
+- D74's other cases still hold: "ddi" is "đi", "dddi" "ddi", "ddid" "did", "dieenjd" "điện".
+- The user chose this over two other options:
+  - Also take the đ back when the next words read as English (auto switch look-back).
+  - Make đ only when the result is a Vietnamese syllable. This changes almost nothing, since đi, đa, đô and đong are all syllables.
+
+**Result.**
+- Rules: all pass. Four D74 cases that said the opposite are now D84 cases with the new output: dad, "Dad just called", "did you refresh the page", dodo. There are 9 D84 cases.
+- Vietnamese words starting with đ (`vi_50k.txt`, 720 words), typed with the d at the end instead of dd (scratch script):
+  - Right: 324 → 361 words, 83.3% → 98.3% of use.
+  - 37 fixed ("did" "đi", "dangd" "đang", "daud" "đau"). None broke.
+- English words with two or more d (`en_50k.txt`, 1311 words, lowercase and capitalized: 2622), typed in Vietnamese mode: 134 change, the D74 list in reverse.
+  - 24 get a đ: "did" "đi", "dad" "đa", "dodo" "đô", "Dad" "Đa".
+  - 110 still show as typed and now switch to English: "daddy", "dedicate", "deduct".
+- `test/bulk.py`:
+  - English words typed in Vietnamese mode, still wrong after space: 310 → 317 of 20000 (3.04% → 3.38% of usage).
+  - English words wrongly converted in English mode: 86 → 89 ("dads" becomes "đá").
+  - Vietnamese numbers unchanged.
+- Chat corpus, with and without typos:
+  - "Dad just called" becomes "Đa just called", and "Dad, you want…" becomes "Đa, you want…".
+  - "Did anyone…" becomes "Đi anyone…", and "did you refresh the page" becomes "đi you refresh the page".
+- Synthetic corpus: "Did you catch…" becomes "Đi you catch…".
+- Manual switches: 54 → 57 (chat), 64 → 67 (chat with typos), 107 → 108 (synthetic). Wrong words unchanged.
+- Stretch lock:
+  - "dadaaa" shows "đaaa", and "dodooo" "đooo".
+  - "dedicateee", "dodgeee" and "dudeee" switch to English and show as typed.
+- Telex lock: unchanged (11092 lines).
+- Realistic typing (`rules/golden/rtsim.json`): words fixed by hand after a typo 557 → 561, after Backspace into the word 422 → 424.
+- Scorecard against `origin/main`:
+  - Accuracy: chat 99.85% → 99.83%, chat with typos 99.80% → 99.78%, synthetic 99.93% (worse below the rounding).
+  - Manual switches: chat 2.61 → 2.76, chat with typos 3.10 → 3.24, synthetic 1.23 → 1.24.
+  - Slip recovery (all): 96.43% → 96.42% (typo 98.04% → 98.03%, click 74.28% → 74.26%).
+  - Locked cases 427 → 435, reported bugs 22/24 → 24/24.
+  - Unchanged: text safety, auto-correct, words a retype couldn't fix. Speed 400 → 376 ns per key is noise.
+
+**Not covered.**
+- English typed in Vietnamese mode gets a đ in the 24 word forms above ("did", "Dad", "dodo"). The words after it do not take the đ back: "đi you refresh the page". Switch to English first, or press d once more ("didd").
+- Taking the đ back from context (the second option) was not built.
+
 ## 83. Mac: when another app leaves Secure Input on, Vikey says why it types nothing
 
 **Status:** Mac only, in review (2026-12-19).
@@ -53,7 +99,7 @@ Cases tagged D75 in `rules.tsv`, with code and Markdown that stay as typed ("t[i
 - Windows, Linux, iPhone and Android keep [ ] as brackets in English mode.
 ## 74. A d later in a plain word stays d: "did" stays "did", not "đi"
 
-**Status:** Bug fix, in review (2026-11-27).
+**Status:** Bug fix, in review (2026-11-27). Replaced by D84 (2026-12-21): a later d in a plain word makes đ again, as in Telex ("did" is "đi").
 
 **Problem.** The user's report: pressing d sometimes turns a d into đ. In a word that starts with d, a d typed anywhere later put the stroke on the first letter, as in OpenKey: "did" gave "đi", "dad" "đa", "Dad" "Đa", "dodo" "đô", "dand" "đan". These are real syllables, so the auto switch kept them in Vietnamese (D18 counted did/đi as a tie). In chat, "Dad just called" came out as "Đa just called" and "Did anyone…" as "Đi anyone…".
 
