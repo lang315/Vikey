@@ -100,6 +100,7 @@ static Byte _hatHorn[3];
 static int asStatesWithDrops(Uint32* full, const int& maxN);
 static Byte _stateIndex = 0;
 static bool _statesLost = false; //a word of more than MAX_BUFF keys: KeyStates lost its first keys
+static bool _asEnglishCheck = false; //the English-mode check is replaying keys: a later d stays a letter (D84)
 
 static bool tempDisableKey = false;
 static int capsElem;
@@ -1272,8 +1273,11 @@ void handleMainKey(const Uint16& data, const bool& isCaps) {
         isCorect = false;
         isChanged = false;
         k = _index;
-        //a d anywhere later in the word puts đ on the first d, as in Telex: "did" is "đi", "didd" undoes it to "did" (D84, replaces D74)
-        for (i = 0; i < _consonantD.size(); i++) {
+        //a d later in the word puts đ on the first d, as in Telex: "did" is "đi", "didd" undoes it to "did" (D84).
+        //The English-mode check keeps D74 (only dd, or a word with a mark or đ), so "Dads" typed in English stays "Dads"
+        bool strokeD = !_asEnglishCheck || (_index > 0 && CHR(_index - 1) == KEY_D);
+        for (int x = 0; !strokeD && x < _index; x++) if (TypingWord[x] & (TONE_MASK | TONEW_MASK | MARK_MASK)) strokeD = true;
+        for (i = 0; strokeD && i < _consonantD.size(); i++) {
             if (_index < _consonantD[i].size())
                 continue;
             isCorect = true;
@@ -2346,6 +2350,7 @@ static bool asFewCapitals(const Uint32* keys, const int& count) {
 bool vAutoSwitchCheckEnglishWord(const Uint32* keys, const int& count,
                                  const Uint32* const* previous, const int* previousCounts, const int& previousN) {
     if (!asEnabled() || count < 2 || count >= MAX_BUFF - 1) return false;
+    struct EnglishCheck { EnglishCheck() { _asEnglishCheck = true; } ~EnglishCheck() { _asEnglishCheck = false; } } englishCheck;
     asInitLetters();
     char raw[AS_KEY_LEN];
     bool brackets = false;   //[ ] typed as ơ / ư: no English word, as in Vietnamese mode (D78, D75)

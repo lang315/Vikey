@@ -424,6 +424,9 @@ D84	1	Dad just called 	Đa just called 	1	same in an English sentence typed in V
 D84	1	did you refresh the page 	đi you refresh the page 	0	same: the words after do not take the đ back (was "did you refresh the page")
 D84	1	dodo 	đô 	1	a d between vowels too (was "dodo")
 D84	0	did 	did 	0	English mode: unchanged
+D84	0	Dads are great 	Dads are great 	0	English mode: a typed English word is not made Vietnamese by a later d (review: was "Đá are great")
+D84	0	Dodo birds are extinct 	Dodo birds are extinct 	0	same (review: was "Đô birds are extinct")
+D84	0	dede 	dede 	0	same (review: was "đê")
 D75	1	verrsion m[is nhaats 	version mới nhất 	1	the user's report: after an English word, an ơ typed with [ ("m[is") stayed "m[is"
 D75	0	m[is 	mới 	1	English mode: [ after a letter is ơ, as with w ("mowis")
 D75	0	b[i 	bơi 	1	same as "bowi" (D78 kept "b[i" as typed)
