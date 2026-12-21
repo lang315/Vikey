@@ -22,7 +22,7 @@ Status values: **Shipped** (in a build Tony has), **Agreed** (decided, not built
 - Synthetic corpus: one line changed. "Asus" shows "Aus", as before: its second s is the same tone key again. It now switches back to Vietnamese, so "TUF" after it becomes "TÙ" (was "TUF").
 - Chat corpus (with and without typos), stretch lock, Telex lock: unchanged.
 - Metrics and realistic typing unchanged. `test/bulk.py` unchanged.
-- Scorecard against `origin/main`: accuracy synthetic 99.93% → 99.93% (the TUF line, below the rounding). Locked cases 432 → 437, reported bugs 22/23 → 23/23. Everything else is unchanged. Speed 425 → 406 ns per key is noise.
+- Scorecard against `origin/main`: accuracy synthetic 99.93% → 99.93% (the TUF line, below the rounding). Locked cases 432 → 439, reported bugs 22/23 → 23/23. Everything else is unchanged. Speed 425 → 406 ns per key is noise.
 
 **Not covered.**
 - A word that is not in the English dictionary but presses the same tone key twice now brings Vietnamese back for the next word. This covers names and tech words, not only mistyped double letters: "asus as" gives "aus á", "Asus TUF" "Aus TÙ", "errno as" "errno á", "passwd as" "passwd á" (each was English before). Found in review.
