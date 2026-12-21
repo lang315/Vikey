@@ -105,6 +105,10 @@ static void press(char c) {
     if (afterDouble && fixAt && vAutoSwitchFixDoubledKey(enKeys, count)) {
         prevN = 0; applyOutput(key, caps); return;
     }
+    if (afterDouble && fixAt && vAutoSwitchRequest == 1) {   // D85: back to Vietnamese, text unchanged
+        vAutoSwitchRequest = -1;
+        screen.push_back((char16_t)c); prevN = 0; vLanguage = 1; startNewSession(); vAutoSwitchForget(); switches++; return;
+    }
     const Uint32* prev[2] = {prevKeys[0], prevKeys[1]};
     vAutoSwitchPrevRestored = prevRestored && prevN >= 1;
     bool converted = fixAt && valid && count >= 2 && vAutoSwitchCheckEnglishWord(enKeys, count, prev, prevCounts, prevN);

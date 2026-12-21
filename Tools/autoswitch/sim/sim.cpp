@@ -188,6 +188,13 @@ static void press(Uint16 key, bool shift) {
         rememberFix(corrected, key, shift);
         return;
     }
+    if (afterDouble && fixAt && vAutoSwitchRequest == 1) {   // D85: back to Vietnamese, text unchanged
+        vAutoSwitchRequest = -1;
+        P.enCount = 0; P.prevN = 0;
+        char16_t ch = typedChar(key, shift); if (ch) P.screen.push_back(ch);
+        switchTo(1);
+        return;
+    }
     P.enCount = 0; P.enValid = isWhitespace(key) || (key == KEY_9 && shift) || key == KEY_LEFT_BRACKET || key == KEY_QUOTE;
     const Uint32* prev[2] = {P.prevKeys[0], P.prevKeys[1]};
     vAutoSwitchPrevRestored = P.prevRestored && P.prevN >= 1;

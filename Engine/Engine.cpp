@@ -2837,7 +2837,24 @@ bool vAutoSwitchFixDoubledKey(const Uint32* keys, const int& count) {
         fixed = full;
         fixedCount = total;
     }
-    else return false;
+    else {
+        //neither form is English ("ussdt" shown "usdt"): the doubled key was a Telex undo, back to Vietnamese (D85).
+        //A stretched English word stays English: "arriveee", "buffooon" (each run of 3+ letters cut to 2, then 1)
+        bool english = enFull || enSingle;
+        for (const char* raw : {rawFull, rawSingle})
+            for (int keep = 2; !english && keep >= 1; keep--) {
+                char cut[AS_KEY_LEN];
+                int c = 0;
+                for (int x = 0, end; raw[x]; x = end) {
+                    for (end = x; raw[end] == raw[x]; end++) {}
+                    for (int k = 0; k < (end - x >= 3 ? keep : end - x); k++) cut[c++] = raw[x];
+                }
+                cut[c] = 0;
+                english = asEnglishScore(cut) != AS_MISSING;
+            }
+        if (!english) vAutoSwitchRequest = 1;
+        return false;
+    }
     if (fixedCount < 1) return false;
     vAutoSwitchUndoCount = 0;   //Backspace right after puts back what was on screen
     for (int x = 0; x < shownCount; x++) vAutoSwitchUndoData[vAutoSwitchUndoCount++] = shown[x];

@@ -495,6 +495,11 @@ static bool HandleEnglishKeyForAutoSwitch() {
         StartEnglishWord(IsWordStartKey(_keycode, shift)); _enPrevN = 0;
         int correctedCount = pData->newCharCount; SendEngineOutput(); RememberAutoFix(correctedCount); return true;
     }
+    if (afterDouble && fixAt && vAutoSwitchRequest == 1) {   // neither form is English ("ussdt"): back to Vietnamese, text unchanged (D85)
+        vAutoSwitchRequest = -1;
+        StartEnglishWord(IsWordStartKey(_keycode, shift)); _enPrevN = 0;
+        AutoSwitchTo(1, "double_key_not_en"); return false;
+    }
     StartEnglishWord(IsWordStartKey(_keycode, shift));
     bool checked = fixAt && valid && count >= 2 && !(vOtherLanguage && _otherInputLanguage);
     if (_undoneCount > 0) {   // the word just put back by Backspace, finished unchanged: keep it as typed (D32)

@@ -25,3 +25,4 @@ R21	2026-11-08	D60	fixed	0	this get resets 	this get resets 	0	"typing 'this get
 R22	2026-11-26	D69	fixed	1	his his 	hí hí 	1	"Feedback Vikey: in Vietnamese, typing hí hí switches to English his his" (a user, via Tony)
 R23	2026-12-21	D84	fixed	1	did 	đi 	1	"khi gõ did sẽ thành đi trước, nếu gõ thêm 1 chữ d nữa mới là did" (macOS)
 R24	2026-12-21	D84	fixed	1	didd 	did 	1	"khi gõ did sẽ thành đi trước, nếu gõ thêm 1 chữ d nữa mới là did" (macOS)
+R25	2026-12-21	D85	fixed	1	ussdt as 	usdt á 	1	"khi gõ usdt á nhưng nó đã thành usdt as khi ở telegram" (macOS)
