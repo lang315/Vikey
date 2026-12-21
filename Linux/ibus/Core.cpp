@@ -293,6 +293,7 @@ static bool HandleEnglishKeyForAutoSwitch() {
     bool fixAt = wordEnd && _keycode != KEY_RETURN && _keycode != KEY_ENTER;
     int count = _enCount; bool valid = _enValid; bool afterDouble = _enAfterDouble; _enAfterDouble = false;
     if (afterDouble && fixAt && vAutoSwitchFixDoubledKey(_enKeys, count)) { StartEnglishWord(IsWordStartKey(_keycode, shift)); _enPrevN = 0; int correctedCount = pData->newCharCount; SendEngineOutput(); RememberAutoFix(correctedCount); return true; }
+    if (afterDouble && fixAt && vAutoSwitchRequest == 1) { vAutoSwitchRequest = -1; StartEnglishWord(IsWordStartKey(_keycode, shift)); _enPrevN = 0; AutoSwitchTo(1, "double_key_not_en"); return false; }   // D85: neither form is English ("ussdt"), text unchanged
     StartEnglishWord(IsWordStartKey(_keycode, shift));
     bool checked = fixAt && valid && count >= 2;
     if (_undoneCount > 0) {   // D32: the word just put back by Backspace, finished unchanged: keep it as typed

@@ -161,6 +161,14 @@ VKEdit VikeyDriver::press(Uint16 key, bool shift, double now) {
         rememberFix(corrected, key, shift);
         return e;
     }
+    if (afterDouble && fixAt && vAutoSwitchRequest == 1) {   // neither form is English ("ussdt"): back to Vietnamese, text unchanged (D85)
+        vAutoSwitchRequest = -1;
+        enCount = 0; prevN = 0;
+        switchTo(1);
+        e.languageChanged = true;
+        char16_t ch = typedChar(key, shift); if (ch) e.text.push_back(ch);
+        return e;
+    }
     enCount = 0; enValid = isWordStart(key, shift);
     const Uint32* prev[2] = {prevKeys[0], prevKeys[1]};
     vAutoSwitchPrevRestored = prevRestored && prevN >= 1;

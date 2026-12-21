@@ -1106,6 +1106,13 @@ extern "C" {
             RememberAutoFix(correctedCount);
             return true;
         }
+        if (afterDouble && fixAt && vAutoSwitchRequest == 1) {   // neither form is English ("ussdt"): back to Vietnamese, text unchanged (D85)
+            vAutoSwitchRequest = -1;
+            StartEnglishWord(IsWordStartKey(_keycode, shift));
+            _enPrevN = 0;
+            AutoSwitchTo(1, @"double_key_not_en");
+            return false;
+        }
         // the next word is whole only after whitespace; after . _ - / ( etc. it's part of an identifier or path
         StartEnglishWord(IsWordStartKey(_keycode, shift));
         _enAfterOpenBracket = _keycode == KEY_LEFT_BRACKET && !shift;

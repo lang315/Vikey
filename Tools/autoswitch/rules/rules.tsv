@@ -81,7 +81,7 @@ D19	1	verr 	ver 	0	doubled tone key gives Telex's "ver" like other input methods
 D19	1	terrible 	terrible 	0	shows "ter" mid-word, the end of the word restores the double letter: terrible
 D19	1	sorry 	sorry 	0	same: sorry
 D19	1	issue 	issue 	0	same: issue
-D19	1	bijj 	bij 	0	a Vietnamese typo with a doubled tone key gives the familiar Telex result, not "bijj"
+D19	1	bijj 	bij 	1	a Vietnamese typo with a doubled tone key gives the familiar Telex result, not "bijj"; Vietnamese again at the end of the word since D85 (neither form is English)
 D20	1	(this create 	(this create 	0	after an opening ( the next word is a whole word: look-back fixes "(thí create" (Tony)
 D20	1	"this create 	"this create 	0	same after an opening "
 D20	1	(tooi ddi 	(tôi đi 	1	Vietnamese in parentheses stays Vietnamese
@@ -257,7 +257,7 @@ D76	1	hoyyyyyf 	hoyyyyyf 	1	as hofy: hòy is no known word, put back to its keys
 D76	1	cuaaaar 	củaaaa 	1	same, a/e/o (every key shows since D72; Telex took one a as an undo before)
 D76	1	ddaayyyyj 	đậyyyy 	1	same, after â
 D76	1	goyyyyyf tooi ddi 	gòyyyyy tôi đi 	1	the next words are Vietnamese
-D76	1	goyyyyyff 	goyyyyyf 	0	the tone key again undoes the tone, as goyff does (D19)
+D76	1	goyyyyyff 	goyyyyyf 	1	the tone key again undoes the tone, as goyff does (D19); Vietnamese again at the end of the word since D85 (neither form is English)
 D76	1	ditts 	ditts 	1	a run of 2 is a slip (D10): the tone key stays a letter
 D76	1	goyyf 	goyyf 	1	same
 D76	1	eggs 	eggs 	1	no syllable before the run: the tone key stays a letter
@@ -382,7 +382,7 @@ D72	1	beeer 	bẻee 	1	a tone key after three e: "beer" is English but "bẻ" is
 D72	1	cheeers 	cheeers 	1	a tone key after three e that ends an English word with the run cut to two, more common than the syllable ("cheer", "chẻ"): no tone, every key shows (review: was "chéee")
 D72	1	pooor 	pooor 	1	same (review: was "pỏoo")
 D72	1	careeer 	careeer 	1	same, no letter lost (review: was "caeeer")
-D72	1	nhesees 	nheees 	0	the same tone key again undoes the tone and switches, the first press goes (D19, as "goyyyyyff"); was "nhesees" only because Telex dropped an e
+D72	1	nhesees 	nheees 	1	the same tone key again undoes the tone and switches, the first press goes (D19, as "goyyyyyff"); was "nhesees" only because Telex dropped an e; Vietnamese again at the end of the word since D85 (neither form is English)
 D72	1	cuaaar 	củaaa 	1	unchanged: "cuar" is no English word, the tone goes on the syllable
 D71	1	a]aa	aưa	1	a hook given back after the ^ letter is sent again too (review: showed "aua" while the word held "aưa")
 D71	1	a]aas	aứa	1	same: the tone goes on the ư the word holds, as shown (the ư seemed to come from nowhere: "aua" + s gave "aứa")
@@ -439,3 +439,10 @@ D75	0	board[d] 	board[d] 	0	same (review: was "dư ")
 D75	0	- [x] done 	- [x] done 	0	a ] in a word right after [ closes it (review: was "- [xư done")
 D75	0	[s] 	[s] 	0	same (review: was "[sư")
 D75	0	see [ch] 	see [ch] 	0	same (review: was "see [chư")
+D85	1	ussdt as 	usdt á 	1	the user's report: ss undid the tone in a word that is not English ("usdt"), so Vietnamese comes back for the next word (was "usdt as")
+D85	1	Ussdt as 	Usdt á 	1	same with a capital
+D85	1	mua ussdt ddi 	mua usdt đi 	1	same in a sentence
+D85	1	err as 	err as 	0	a doubled key in an English word still switches to English (D5.1)
+D85	1	verr as 	ver as 	0	same when the single form is English ("ver", D19)
+D85	1	sorry as 	sorry as 	0	same when the end of the word makes it English
+D85	1	arriveee as 	arriveee as 	0	a stretched English word stays English: runs of 3+ letters are cut before the dictionary check (was Vietnamese again in the first version)

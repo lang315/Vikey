@@ -154,6 +154,8 @@ extern int vTelexStyle;
  * keys: the letters typed since the switch. When the word with both presses of the key is not
  * English but the word with one is ("mixx" -> "mix"), fills the hook state (code vRestore) with
  * the fixed word and returns true. Always forgets the pending switch.
+ * Sets vAutoSwitchRequest to 1 when neither form is English ("ussdt" / "usdt"): the platform then
+ * switches back to Vietnamese without changing the text (D85).
  */
 bool vAutoSwitchFixDoubledKey(const Uint32* keys, const int& count);
 

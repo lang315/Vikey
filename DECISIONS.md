@@ -5,6 +5,30 @@ Each entry records what was asked, what was decided, and its status. Newest firs
 
 Status values: **Shipped** (in a build Tony has), **Agreed** (decided, not built yet), **Rejected**.
 
+## 85. "ussdt as" gives "usdt á": a doubled tone key in a word that isn't English switches back to Vietnamese
+
+**Status:** Taste, the user's choice, in review (2026-12-21). Narrows D5.1 and D19.
+
+**Problem.** The user's report: "khi gõ usdt á nhưng nó đã thành usdt as khi ở telegram". The typing log shows how it was typed: "ussdt". Typing "us" makes "ú", and the second s is the Telex undo, so the result is "usdt". A tone key pressed twice switches to English (D5.1, D19), so the next word, "as", stayed "as". The log has 16 such words since 2026-11-28 ("ussdt", "Ussdt", "USSDT"). The word after was in English 13 times.
+
+**Fix.** At the end of a word where a doubled tone key switched to English, `vAutoSwitchFixDoubledKey` checks the dictionary as before. When neither form is an English word ("ussdt" and "usdt"), it sets `vAutoSwitchRequest` to 1. The platform then switches back to Vietnamese and leaves the text as it is. This applies to the Mac, Windows, Linux, the iOS and Android driver, the simulator and the test harness. Cases tagged D85 in `rules.tsv`. The report is R25 in `reported.tsv`.
+- "ussdt as" gives "usdt á", and so does "Ussdt as" with a capital.
+- Before the dictionary check, each run of three or more letters is cut to two, then to one, so a stretched English word stays English: "arriveee", "buffooon". Without the cut, 100 stretched words in the stretch lock went back to Vietnamese.
+- English words still switch as before: "err as", "boss", "sorry as", and "verr" (shown "ver").
+- The user chose this over two other options: a list of coin tickers, or typing "usdt" without the double s (that already gives "usdt á").
+
+**Result.**
+- Rules: all pass. Four earlier cases keep their text and now end in Vietnamese, since neither form is English: "bijj" (D19), "goyyyyyff" (D76), "nhesees" (D72). "yesss" stays English, since "yes" is a word.
+- Synthetic corpus: one line changed. "Asus" typed "Assus" shows "Aus", as before. It now switches back to Vietnamese, so "TUF" after it becomes "TÙ" (was "TUF").
+- Chat corpus (with and without typos), stretch lock, Telex lock: unchanged.
+- Metrics and realistic typing unchanged. `test/bulk.py` unchanged.
+- Scorecard against `origin/main`: accuracy synthetic 99.93% → 99.93% (the TUF line, below the rounding). Locked cases 432 → 437, reported bugs 22/23 → 23/23. Everything else is unchanged. Speed 425 → 406 ns per key is noise.
+
+**Not covered.**
+- A name with a double letter that is not in the English dictionary now brings Vietnamese back for the next word: "Assus TUF" gives "Aus TÙ".
+- "USSDT", all capitals, still stays as typed and in English. Two or more capitals count as an identifier (D19's literal path), so the next word stays English.
+- Enter at the end of the word doesn't switch back, since no fix runs at Enter (D62).
+
 ## 84. "did" gives "đi" again, and one more d gives "did", as in Telex
 
 **Status:** Taste, the user's choice, in review (2026-12-21). Replaces D74.
