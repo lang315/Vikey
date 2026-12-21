@@ -446,3 +446,5 @@ D85	1	err as 	err as 	0	a doubled key in an English word still switches to Engli
 D85	1	verr as 	ver as 	0	same when the single form is English ("ver", D19)
 D85	1	sorry as 	sorry as 	0	same when the end of the word makes it English
 D85	1	arriveee as 	arriveee as 	0	a stretched English word stays English: runs of 3+ letters are cut before the dictionary check (was Vietnamese again in the first version)
+D85	1	asus as 	aus á 	1	the price: a word not in the English dictionary that presses a tone key twice brings Vietnamese back (review: was "aus as")
+D85	1	errno as 	errno á 	1	same for a tech word (review: was "errno as")

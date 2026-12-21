@@ -18,14 +18,14 @@ Status values: **Shipped** (in a build Tony has), **Agreed** (decided, not built
 - The user chose this over two other options: a list of coin tickers, or typing "usdt" without the double s (that already gives "usdt á").
 
 **Result.**
-- Rules: all pass. Four earlier cases keep their text and now end in Vietnamese, since neither form is English: "bijj" (D19), "goyyyyyff" (D76), "nhesees" (D72). "yesss" stays English, since "yes" is a word.
-- Synthetic corpus: one line changed. "Asus" typed "Assus" shows "Aus", as before. It now switches back to Vietnamese, so "TUF" after it becomes "TÙ" (was "TUF").
+- Rules: all pass. Three earlier cases keep their text and now end in Vietnamese, since neither form is English: "bijj" (D19), "goyyyyyff" (D76), "nhesees" (D72). "yesss" stays English, since "yes" is a word.
+- Synthetic corpus: one line changed. "Asus" shows "Aus", as before: its second s is the same tone key again. It now switches back to Vietnamese, so "TUF" after it becomes "TÙ" (was "TUF").
 - Chat corpus (with and without typos), stretch lock, Telex lock: unchanged.
 - Metrics and realistic typing unchanged. `test/bulk.py` unchanged.
 - Scorecard against `origin/main`: accuracy synthetic 99.93% → 99.93% (the TUF line, below the rounding). Locked cases 432 → 437, reported bugs 22/23 → 23/23. Everything else is unchanged. Speed 425 → 406 ns per key is noise.
 
 **Not covered.**
-- A name with a double letter that is not in the English dictionary now brings Vietnamese back for the next word: "Assus TUF" gives "Aus TÙ".
+- A word that is not in the English dictionary but presses the same tone key twice now brings Vietnamese back for the next word. This covers names and tech words, not only mistyped double letters: "asus as" gives "aus á", "Asus TUF" "Aus TÙ", "errno as" "errno á", "passwd as" "passwd á" (each was English before). Found in review.
 - "USSDT", all capitals, still stays as typed and in English. Two or more capitals count as an identifier (D19's literal path), so the next word stays English.
 - Enter at the end of the word doesn't switch back, since no fix runs at Enter (D62).
 
